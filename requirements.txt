@@ -2,7 +2,7 @@ requests
 pandas
 numpy
 SQLAlchemy
-psycopg2-binary
+psycopg[binary]
 python-dotenv
 pandera
 prefect

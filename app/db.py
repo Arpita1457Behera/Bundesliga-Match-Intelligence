@@ -17,13 +17,19 @@ def get_engine():
     database_url = os.getenv("DATABASE_URL")
 
     if not database_url:
-        raise ValueError("DATABASE_URL is missing from your .env file")
+        raise ValueError("DATABASE_URL is missing from your environment")
+
+    if database_url.startswith("postgresql://"):
+        database_url = database_url.replace(
+            "postgresql://",
+            "postgresql+psycopg://",
+            1
+        )
 
     return create_engine(
         database_url,
         pool_pre_ping=True
     )
-
 
 def test_connection():
     try:
