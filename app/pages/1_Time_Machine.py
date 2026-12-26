@@ -269,14 +269,23 @@ try:
         JOIN dim_team at
             ON m.away_team_id = at.team_id
         WHERE
-            (:league IS NULL OR m.league_shortcut = :league)
-            AND (:season IS NULL OR m.season_start_year = :season)
-            AND (:matchday IS NULL OR m.matchday = :matchday)
-            AND (
-                :search = ''
-                OR ht.team_name ILIKE :search_pattern
-                OR at.team_name ILIKE :search_pattern
-            )
+    (
+        CAST(:league AS TEXT) IS NULL
+        OR m.league_shortcut = CAST(:league AS TEXT)
+    )
+    AND (
+        CAST(:season AS INTEGER) IS NULL
+        OR m.season_start_year = CAST(:season AS INTEGER)
+    )
+    AND (
+        CAST(:matchday AS INTEGER) IS NULL
+        OR m.matchday = CAST(:matchday AS INTEGER)
+    )
+    AND (
+        CAST(:search AS TEXT) = ''
+        OR ht.team_name ILIKE CAST(:search_pattern AS TEXT)
+        OR at.team_name ILIKE CAST(:search_pattern AS TEXT)
+    )
         ORDER BY m.kickoff_utc DESC
     """, {
         "league": league_code,
