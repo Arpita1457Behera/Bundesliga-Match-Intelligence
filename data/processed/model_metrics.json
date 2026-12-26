@@ -1,0 +1,149 @@
+{
+    "model": "NumPy Multinomial Logistic Regression",
+    "home_advantage": 50,
+    "recent_matches": 5,
+    "train_period": [
+        2010,
+        2016
+    ],
+    "validation_period": [
+        2017,
+        2018
+    ],
+    "test_period": [
+        2019,
+        2025
+    ],
+    "feature_names": [
+        "home_elo_scaled",
+        "away_elo_scaled",
+        "elo_difference",
+        "absolute_elo_difference",
+        "squared_elo_difference",
+        "league_bl2",
+        "home_recent_points",
+        "away_recent_points",
+        "home_recent_goals_for",
+        "away_recent_goals_for",
+        "home_recent_goals_against",
+        "away_recent_goals_against",
+        "home_history_coverage",
+        "away_history_coverage"
+    ],
+    "selected_learning_rate": 0.03,
+    "selected_regularization": 0.1,
+    "selected_epochs": 8,
+    "tuning_results": [
+        {
+            "learning_rate": 0.01,
+            "regularization": 0.001,
+            "validation_log_loss": 1.0397629924771103,
+            "validation_brier": 0.6244491968982286
+        },
+        {
+            "learning_rate": 0.01,
+            "regularization": 0.01,
+            "validation_log_loss": 1.039608096327848,
+            "validation_brier": 0.6243863198326653
+        },
+        {
+            "learning_rate": 0.01,
+            "regularization": 0.1,
+            "validation_log_loss": 1.0392858628839825,
+            "validation_brier": 0.6243107423814773
+        },
+        {
+            "learning_rate": 0.03,
+            "regularization": 0.001,
+            "validation_log_loss": 1.0395545754854933,
+            "validation_brier": 0.6241886243128725
+        },
+        {
+            "learning_rate": 0.03,
+            "regularization": 0.01,
+            "validation_log_loss": 1.0393180527374526,
+            "validation_brier": 0.6241307018805409
+        },
+        {
+            "learning_rate": 0.03,
+            "regularization": 0.1,
+            "validation_log_loss": 1.0388682491216905,
+            "validation_brier": 0.6241492756676533
+        }
+    ],
+    "validation_metrics": {
+        "dataset": "VALIDATION",
+        "matches_evaluated": 1224,
+        "accuracy": 0.44199346405228757,
+        "brier_score": 0.6241492756676533,
+        "log_loss": 1.0388682491216905,
+        "macro_f1": 0.387595797133448,
+        "baseline_brier": 0.6513587461128242,
+        "baseline_log_loss": 1.076500757912818,
+        "class_recall": {
+            "Home Win": 0.693609022556391,
+            "Draw": 0.3063063063063063,
+            "Away Win": 0.19498607242339833
+        },
+        "confusion_matrix": [
+            [
+                369,
+                133,
+                30
+            ],
+            [
+                197,
+                102,
+                34
+            ],
+            [
+                178,
+                111,
+                70
+            ]
+        ],
+        "average_predicted_probabilities": {
+            "Home Win": 0.4380036992377774,
+            "Draw": 0.2711059991737397,
+            "Away Win": 0.2908903015884829
+        }
+    },
+    "test_metrics": {
+        "dataset": "FINAL TEST",
+        "matches_evaluated": 4284,
+        "accuracy": 0.45751633986928103,
+        "brier_score": 0.6159551100166568,
+        "log_loss": 1.0272859051506082,
+        "macro_f1": 0.4054914480295366,
+        "baseline_brier": 0.6505703480994323,
+        "baseline_log_loss": 1.075002658159634,
+        "class_recall": {
+            "Home Win": 0.7104413347685683,
+            "Draw": 0.29541284403669726,
+            "Away Win": 0.23802395209580837
+        },
+        "confusion_matrix": [
+            [
+                1320,
+                387,
+                151
+            ],
+            [
+                621,
+                322,
+                147
+            ],
+            [
+                594,
+                424,
+                318
+            ]
+        ],
+        "average_predicted_probabilities": {
+            "Home Win": 0.4370974323856867,
+            "Draw": 0.2683412398086256,
+            "Away Win": 0.29456132780568767
+        }
+    },
+    "draw_decision_bias": 0.35
+}
